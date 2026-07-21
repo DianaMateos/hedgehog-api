@@ -1,0 +1,17 @@
+<?php
+
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\HedgehogController;
+
+Route::post('/login', [AuthController::class, 'login']);
+
+//Mis rutas protegidas (de token)
+Route::middleware('auth:sanctum')->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout']);
+    Route::get('/me', [AuthController::class, 'me']);
+
+    //APIs para el CRUD completo
+    Route::apiResource('hedgehogs', HedgehogController::class);
+});
