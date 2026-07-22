@@ -48,17 +48,12 @@ class User extends Authenticatable
         ];
     }
 
-    /**
-     *un usuario pertenece a un sólo rol
-     */
+    
     public function role()
     {
         return $this->belongsTo(Role::class);
     }
 
-    /**
-     *Y un usuario puede tener varios erizos registrados
-     */
     public function hedgehogs()
     {
         return $this->hasMany(Hedgehog::class);

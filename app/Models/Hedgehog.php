@@ -9,15 +9,23 @@ class Hedgehog extends Model
 {
     use HasFactory;
 
+    protected $table = 'hedgehogs';
+
     protected $fillable = [
         'user_id',
+        'nombre',
         'name',
-        'species',
+        'especie',
+        'specie',
+        'genero',
+        'edad',
         'age',
-        'description',
+        'peso',
+        'estado_salud',
+        'foto_url',
         'image_url',
+        'descripcion',
     ];
-
 
     public function user()
     {

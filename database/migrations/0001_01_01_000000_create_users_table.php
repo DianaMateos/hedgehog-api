@@ -13,7 +13,6 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
         $table->id();
-        //Aquí se ha agregado esta línea para relacionar con la tabla roles
         $table->foreignId('role_id')->nullable()->constrained('roles')->onDelete('cascade');
         $table->string('name');
         $table->string('email')->unique();

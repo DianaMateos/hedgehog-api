@@ -13,12 +13,22 @@ return new class extends Migration
 {
     Schema::create('hedgehogs', function (Blueprint $table) {
         $table->id();
-        $table->foreignId('user_id')->constrained()->onDelete('cascade'); //Aquí se anexa ID del usuario que crea el registro
-        $table->string('name');
-        $table->string('species')->default('Africano Pigmeo');
-        $table->integer('age');
-        $table->text('description')->nullable();
+        
+        $table->foreignId('user_id')->nullable()->constrained()->onDelete('cascade');
+        
+        $table->string('nombre')->nullable();
+        $table->string('name')->nullable();
+        $table->string('especie')->nullable();
+        $table->string('specie')->nullable();
+        $table->integer('edad')->nullable();
+        $table->integer('age')->nullable();
+        $table->text('foto_url')->nullable();
         $table->text('image_url')->nullable();
+        $table->string('genero')->nullable();
+        $table->float('peso')->nullable();
+        $table->string('estado_salud')->nullable();
+        $table->text('descripcion')->nullable();
+
         $table->timestamps();
     });
 }

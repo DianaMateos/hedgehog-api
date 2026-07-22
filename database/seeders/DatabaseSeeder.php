@@ -2,56 +2,66 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
-use App\Models\Role;
 use App\Models\User;
-use App\Models\Hedgehog;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Schema;
 
 class DatabaseSeeder extends Seeder
 {
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        //1.Se crean los roles
-        $adminRole = Role::create(['name' => 'admin']);
-        $userRole = Role::create(['name' => 'user']);
+        if (Schema::hasTable('roles')) {
+            DB::table('roles')->updateOrInsert(
+                ['id' => 1],
+                ['name' => 'admin', 'created_at' => now(), 'updated_at' => now()]
+            );
 
-        //2.Se crea el usuario admin
-        $admin = User::create([
-            'name' => 'Admin Hedgehog',
-            'email' => 'admin@hedgehog.com',
-            'password' => Hash::make('password123'),
-            'role_id' => $adminRole->id,
-        ]);
+            DB::table('roles')->updateOrInsert(
+                ['id' => 2],
+                ['name' => 'user', 'created_at' => now(), 'updated_at' => now()]
+            );
+        }
 
-        //3.Se crea un usuario normal
-        $user = User::create([
-            'name' => 'Diana Mateos',
-            'email' => 'diana@hedgehog.com',
-            'password' => Hash::make('password123'),
-            'role_id' => $userRole->id,
-        ]);
+        $roleField = 'role_id';
+        $adminVal = 1;
+        $userVal = 2;
 
-        //4.Se crean erizos de prueba
-        Hedgehog::create([
-            'user_id' => $admin->id,
-            'name' => 'Holly',
-            'species' => 'Africano Pigmeo',
-            'age' => 2,
-            'description' => 'Un erizo muy curioso y activo.',
-            'image_url' => 'https://images.unsplash.com/photo-1574158622682-e40e69881006',
-        ]);
+        if (Schema::hasColumn('users', 'role_id')) {
+            $roleField = 'role_id';
+            $adminVal = 1;
+            $userVal = 2;
+        } elseif (Schema::hasColumn('users', 'role')) {
+            $roleField = 'role';
+            $adminVal = 'admin';
+            $userVal = 'user';
+        } elseif (Schema::hasColumn('users', 'rol')) {
+            $roleField = 'rol';
+            $adminVal = 'admin';
+            $userVal = 'user';
+        }
 
-        Hedgehog::create([
-            'user_id' => $admin->id,
-            'name' => 'Tang',
-            'species' => 'Alergino Blanco',
-            'age' => 1,
-            'description' => 'Le encanta dormir en cobijitas suaves.',
-            'image_url' => 'https://images.unsplash.com/photo-1584447128309-b26e1e114842',
+        User::updateOrCreate(
+            ['email' => 'admin@hedgehoghub.com'],
+            [
+                'name' => 'Administrador',
+                'password' => Hash::make('password'),
+                $roleField => $adminVal,
+            ]
+        );
+
+        User::updateOrCreate(
+            ['email' => 'user@hedgehoghub.com'],
+            [
+                'name' => 'Veterinario User',
+                'password' => Hash::make('password'),
+                $roleField => $userVal,
+            ]
+        );
+
+        $this->call([
+            SpeciesSeeder::class,
         ]);
     }
 }
